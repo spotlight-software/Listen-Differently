@@ -1,21 +1,35 @@
 # Listen Differently
 **Free mix-monitoring plugin by SpotLight Software**
 
-![Listen Differently](https://github.com/spotlight-software/Listen-Differently/blob/main/Listen%20Differently.png?raw=true)
+![Listen Differently](<Listen Differently.png>)
 
-Listen Differently goes on your master channel and gives you quick monitoring tools while you mix. Compare your mix with a reference track, check the low end, cut frequencies, and switch things on and off with one click, without touching your mix.
+Listen Differently goes on your master channel and helps you check and compare your mix faster and more easily while you mix. It doesn't change the mix itself – only the way you listen to it.
+
+---
+
+## What's new in v1.0.1
+
+- **Built-in update (SLS Updater)** – in the About window, click **Check for update**. If a new version is available, click it and the built-in SLS Updater downloads the new version from GitHub, checks it, and replaces the old plugin in the same folder. Close your DAW when the updater asks you to.
 
 ---
 
 ## Features
 
-- **Reference track** – feed a reference track via sidechain and compare it with your mix
-- **Bass listen** – hear only the low end to check kick and bass
-- **Low cut / High cut** – quickly hear your mix without lows or highs
-- **Mute and Bypass** – one-click monitoring controls
-- **Custom look** – change colours and background, with colour favourites
-- **Remembers window size** – the plugin opens at the size you left it
-- **Middle-click** any control to reset it to its default value
+- **Reference comparison** – quick A/B switching between your mix and a reference track, or both at once (**Hear All**), with level matching
+- **Translation check** – how your mix sounds in **mono** and on **small speakers** (phone, laptop)
+- **Bass check** – your mix without the bass (**No Bass**), or the bass only (**Just Bass**)
+- **Mix Check** – how your mix sounds louder or quieter through a limiter, as it would at master level
+- **Sample preview** – samples from your DAW's browser at a safe volume, without affecting your mix
+- **Key detect** – shows the key / note of what you hear
+- **Protection** – **Mute**, **Bypass** and the safety limiters protect your ears and speakers from sources that are too loud
+- **Mini / Bigi** – switch between a small and a big plugin window
+- **Custom look** – colours and background pictures, with colour favourites
+- **Export / Import** of your settings
+- Remembers the window size
+- Middle-click any control to reset it to its default value
+- **Built-in update** (About → Check for update)
+
+<!-- Add or remove features here so they match the current version -->
 
 ---
 
@@ -28,9 +42,14 @@ Listen Differently goes on your master channel and gives you quick monitoring to
 
 The zip contains:
 - `Listen Differently.vst3` – the plugin
-- `Open SLS Plugin Folder` – shortcut to the SpotLight Software plugins folder in your Documents
-- `Open SLS VST3 Folder` – shortcut to the SpotLight Software folder in the standard VST3 folder
+- `Open SLS Plugins Folder` – shortcut to `Documents\SpotLight Software\Plugins`
+- `Open SLS Common VST3 Folder` – shortcut to `C:\Program Files\Common Files\VST3\SpotLight Software`
+- `README.txt` – this information
 - `EULA.txt` – license terms
+
+**Download Listen Differently only from the official GitHub page:**
+https://github.com/spotlight-software/Listen-Differently/releases
+Copies from other websites may be changed or unsafe.
 
 ---
 
@@ -41,9 +60,7 @@ The zip contains:
    ```
    Documents\SpotLight Software\Plugins
    ```
-   or another private folder of your own. This keeps all SpotLight plugins in one place, makes them easy to find, and needs no administrator rights.
-
-   You can also use the standard VST3 folder, which DAWs scan automatically:
+   or the standard VST3 folder, which DAWs scan automatically:
    ```
    C:\Program Files\Common Files\VST3\SpotLight Software
    ```
@@ -59,36 +76,42 @@ The zip includes two shortcuts that take you straight to the right folder. If th
 
 | Shortcut | Opens |
 |---|---|
-| **Open SLS Plugin Folder** | `Documents\SpotLight Software\Plugins` |
-| **Open SLS VST3 Folder** | `C:\Program Files\Common Files\VST3\SpotLight Software` |
+| **Open SLS Plugins Folder** | `Documents\SpotLight Software\Plugins` |
+| **Open SLS Common VST3 Folder** | `C:\Program Files\Common Files\VST3\SpotLight Software` |
 
-- **Open SLS Plugin Folder** always finds your Documents folder, even if you moved it to another drive.
 - ⚠️ **The shortcuts only open the folder. They do not copy the plugin.** Copy `Listen Differently.vst3` into the opened folder yourself.
-- **Open SLS VST3 Folder** needs administrator rights, because it creates a folder inside Program Files. Windows will ask for permission. Click **Yes**.
+- **Open SLS Plugins Folder** always finds your Documents folder, even if you moved it to another drive.
+- **Open SLS Common VST3 Folder** needs administrator rights, because it creates a folder inside Program Files. Windows will ask for permission. Click **Yes**.
 
-### Using a reference track
-1. Load your reference track on a separate track or mixer channel in your DAW.
-2. Send that channel to the plugin's **sidechain input** on the master channel. How you do this depends on your DAW.
-   - *Example, FL Studio:* right-click the route arrow → *Sidechain to this track only*
-3. In the plugin, select the sidechain input as the reference.
+### Reference track and samples
+
+Listen Differently has three stereo inputs: **Mix** (main input), **Reference** and **Samples**.
+
+1. Load your reference track and your sample preview on separate mixer channels.
+2. Send each of them to the master channel as a **sidechain**, not as a normal route. If you use a normal route, all three sum into the main input, and you hear (and render) distortion.
+   - *Example, FL Studio:* right-click the route arrow → **Sidechain to this track only** (not "Route to this track only"), then in FL Studio's plugin window, under **Processing → Connections**, set the Reference channel to input 2 and the Samples channel to input 3.
+3. In the plugin, switch between **Mix**, **Reference** and **Hear All**.
+
+**Before you export your song, turn on Bypass** (or remove the plugin from the master), so the monitoring settings don't end up in your render.
 
 ---
 
 ## Requirements
 
 - Windows 10 / 11 (64-bit)
-- Any DAW that supports VST3 plugins (tested in FL Studio)
+- Any DAW that supports VST3 plugins with sidechain inputs (tested in FL Studio)
 
 ---
 
-## Settings
+## Files and folders
 
-Plugin settings are saved in:
+Listen Differently saves everything in your Documents folder:
 ```
-Documents\SpotLight Software\Settings\
+Documents\SpotLight Software\
 ```
-- `listendifferently.sett` – settings for this plugin
-- `yourglobal.sett` – shared settings for all SpotLight Software plugins (colour favourites)
+- `Settings\listendifferently.sett` – settings for this plugin
+- `Settings\yourglobal.sett` – shared settings for all SpotLight Software programs and plugins (colour favourites)
+- `Data\Listen Differently\` – exported settings and other data
 
 New versions read your settings from there, so you keep them after updating.
 
@@ -101,9 +124,10 @@ Listen Differently **does not collect or send any personal data**.
 - No tracking, no analytics, no ads.
 - No registration, account or email address needed.
 - No strings attached. You don't have to follow any social media accounts or sign up for anything to download and use the plugin. Free means free!
-- All settings are stored only on your computer, in `Documents\SpotLight Software\Settings\`.
-- The plugin connects to the internet **only when you click**:
-  - **Check for update** (in the About window): the plugin connects to GitHub only to read the latest version number. No data about you or your computer is sent. You download the new version yourself from the GitHub page.
+- All settings are stored only on your computer.
+- The plugin connects to the internet only when you click:
+  - **Check for update** (in the About window): it connects to GitHub only to read the latest version number. No data about you or your computer is sent.
+  - **Update**: the built-in SLS Updater downloads the new version from GitHub, checks it, and replaces the old version in the same folder.
   - **links in the About window** (GitHub, Issues, Donate): they open in your web browser.
 
 When you visit GitHub or PayPal, their own privacy policies apply.
@@ -129,7 +153,8 @@ Thank you to everyone who supports the project! ❤️
 
 ## License
 
-Listen Differently is **freeware**: free to use, closed source.
-You may **not** sell, rent or redistribute it. See [EULA.md](EULA.md) for the full terms.
+Listen Differently is **freeware**: free to use and free to share (original, unmodified, with the EULA). You may **not** sell, modify or repack it. See [EULA.md](EULA.md) for the full terms.
+
+VST is a registered trademark of Steinberg Media Technologies GmbH.
 
 © 2026 SpotLight Software. All rights reserved.
